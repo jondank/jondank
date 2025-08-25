@@ -139,7 +139,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/Artworks.jsx"
-    stuck_count: 2
+    stuck_count: 3
     priority: "high"
     needs_retesting: false
     status_history:
@@ -152,6 +152,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ STILL FAILING: Mixed Content Security Error - Frontend making HTTP requests to HTTPS page. Browser blocks insecure requests. Frontend needs environment variable fix and rebuild."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL ISSUE PERSISTS: Despite multiple rebuild attempts and environment variable fixes, Mixed Content Security error continues. Axios still making HTTP requests despite HTTPS baseURL configuration. Complex axios/React configuration bug requiring deep investigation."
 
   - task: "Events Page with Status Filtering"
     implemented: true
