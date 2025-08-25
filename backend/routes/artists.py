@@ -55,6 +55,7 @@ async def create_artist(artist: ArtistCreate):
     result = await db.artists.insert_one(artist_dict)
     
     created_artist = await db.artists.find_one({"_id": result.inserted_id})
+    created_artist["id"] = str(created_artist["_id"])
     return Artist(**created_artist)
 
 @router.get("/{artist_id}", response_model=Artist)
