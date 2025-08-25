@@ -111,16 +111,30 @@ const Footer = () => {
             <h4 className="text-xl font-light mb-4">Join Our Community</h4>
             <p className="text-gray-400 mb-6">Be the first to discover new artists and exclusive events</p>
             
-            <div className="max-w-md mx-auto flex">
-              <input 
-                type="email" 
-                placeholder="Enter your email address"
-                className="flex-1 px-4 py-3 bg-gray-900 border border-gray-700 focus:border-white outline-none text-white rounded-l"
-              />
-              <button className="bg-white text-black px-6 py-3 uppercase text-sm tracking-wide hover:bg-gray-200 transition-colors rounded-r">
-                Subscribe
-              </button>
-            </div>
+            <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto">
+              <div className="flex">
+                <input 
+                  type="email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="flex-1 px-4 py-3 bg-gray-900 border border-gray-700 focus:border-white outline-none text-white rounded-l"
+                  required
+                />
+                <button 
+                  type="submit"
+                  disabled={newsletterLoading}
+                  className="bg-white text-black px-6 py-3 uppercase text-sm tracking-wide hover:bg-gray-200 transition-colors rounded-r disabled:opacity-50"
+                >
+                  {newsletterLoading ? 'Subscribing...' : 'Subscribe'}
+                </button>
+              </div>
+              {newsletterMessage && (
+                <p className={`text-sm mt-2 ${newsletterMessage.includes('Successfully') ? 'text-green-400' : 'text-red-400'}`}>
+                  {newsletterMessage}
+                </p>
+              )}
+            </form>
           </div>
         </div>
 
