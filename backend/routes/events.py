@@ -4,14 +4,8 @@ from bson import ObjectId
 from datetime import datetime
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-from dotenv import load_dotenv
-from pathlib import Path
 
 from models.event import Event, EventCreate, EventUpdate, EventRegister
-
-# Load environment variables
-ROOT_DIR = Path(__file__).parent.parent
-load_dotenv(ROOT_DIR / '.env')
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -20,7 +14,14 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-@router.get("/", response_model=List[Event])
+def convert_objectid(doc):
+    """Convert MongoDB ObjectId to string"""
+    if doc and "_id" in doc:
+        doc["id"] = str(doc["_id"])
+        del doc["_id"]
+    return doc
+
+@router.get("/")
 async def get_events(
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
@@ -35,13 +36,14 @@ async def get_events(
     cursor = db.events.find(filter_dict).skip(skip).limit(limit).sort("date", 1)
     events = await cursor.to_list(length=limit)
     
-    # Convert ObjectId to string for each event
+    # Convert ObjectId to string
     for event in events:
         event["id"] = str(event["_id"])
+        del event["_id"]
     
-    return [Event(**event) for event in events]
+    return events
 
-@router.post("/", response_model=Event)
+@router.post("/", response_model=dict)
 async def create_event(event: EventCreate):
     """Create a new event"""
     event_dict = event.dict()
@@ -53,10 +55,9 @@ async def create_event(event: EventCreate):
     result = await db.events.insert_one(event_dict)
     
     created_event = await db.events.find_one({"_id": result.inserted_id})
-    created_event["id"] = str(created_event["_id"])
-    return Event(**created_event)
+    return convert_objectid(created_event)
 
-@router.get("/{event_id}", response_model=Event)
+@router.get("/{event_id}")
 async def get_event(event_id: str):
     """Get a single event by ID"""
     if not ObjectId.is_valid(event_id):
@@ -66,10 +67,9 @@ async def get_event(event_id: str):
     if not event:
         raise HTTPException(status_code=404, detail="Event not found")
     
-    event["id"] = str(event["_id"])
-    return Event(**event)
+    return convert_objectid(event)
 
-@router.put("/{event_id}", response_model=Event)
+@router.put("/{event_id}")
 async def update_event(event_id: str, event_update: EventUpdate):
     """Update an event"""
     if not ObjectId.is_valid(event_id):
@@ -90,8 +90,7 @@ async def update_event(event_id: str, event_update: EventUpdate):
         raise HTTPException(status_code=404, detail="Event not found")
     
     updated_event = await db.events.find_one({"_id": ObjectId(event_id)})
-    updated_event["id"] = str(updated_event["_id"])
-    return Event(**updated_event)
+    return convert_objectid(updated_event)
 
 @router.delete("/{event_id}")
 async def delete_event(event_id: str):

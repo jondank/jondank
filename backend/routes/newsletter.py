@@ -4,14 +4,8 @@ from bson import ObjectId
 from datetime import datetime
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-from dotenv import load_dotenv
-from pathlib import Path
 
 from models.newsletter import Newsletter, NewsletterSubscribe
-
-# Load environment variables
-ROOT_DIR = Path(__file__).parent.parent
-load_dotenv(ROOT_DIR / '.env')
 
 router = APIRouter(prefix="/newsletter", tags=["newsletter"])
 
@@ -19,6 +13,13 @@ router = APIRouter(prefix="/newsletter", tags=["newsletter"])
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
+
+def convert_objectid(doc):
+    """Convert MongoDB ObjectId to string"""
+    if doc and "_id" in doc:
+        doc["id"] = str(doc["_id"])
+        del doc["_id"]
+    return doc
 
 @router.post("/subscribe")
 async def subscribe_newsletter(subscription: NewsletterSubscribe):
@@ -47,7 +48,7 @@ async def subscribe_newsletter(subscription: NewsletterSubscribe):
     
     return {"message": "Successfully subscribed to newsletter"}
 
-@router.get("/subscribers", response_model=List[Newsletter])
+@router.get("/subscribers")
 async def get_subscribers(
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=1000),
@@ -59,11 +60,12 @@ async def get_subscribers(
     cursor = db.newsletter.find(filter_dict).skip(skip).limit(limit).sort("subscribed_at", -1)
     subscribers = await cursor.to_list(length=limit)
     
-    # Convert ObjectId to string for each subscriber
+    # Convert ObjectIds to strings
     for subscriber in subscribers:
         subscriber["id"] = str(subscriber["_id"])
+        del subscriber["_id"]
     
-    return [Newsletter(**subscriber) for subscriber in subscribers]
+    return subscribers
 
 @router.post("/unsubscribe/{email}")
 async def unsubscribe_newsletter(email: str):

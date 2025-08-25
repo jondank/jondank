@@ -4,14 +4,8 @@ from bson import ObjectId
 from datetime import datetime
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-from dotenv import load_dotenv
-from pathlib import Path
 
 from models.artwork import Artwork, ArtworkCreate, ArtworkUpdate
-
-# Load environment variables
-ROOT_DIR = Path(__file__).parent.parent
-load_dotenv(ROOT_DIR / '.env')
 
 router = APIRouter(prefix="/artworks", tags=["artworks"])
 
@@ -20,7 +14,14 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-@router.get("/", response_model=List[Artwork])
+def convert_objectid(doc):
+    """Convert MongoDB ObjectId to string"""
+    if doc and "_id" in doc:
+        doc["id"] = str(doc["_id"])
+        del doc["_id"]
+    return doc
+
+@router.get("/")
 async def get_artworks(
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
@@ -48,7 +49,7 @@ async def get_artworks(
     
     return artworks
 
-@router.post("/", response_model=Artwork)
+@router.post("/")
 async def create_artwork(artwork: ArtworkCreate):
     """Create a new artwork"""
     artwork_dict = artwork.dict()
@@ -58,10 +59,9 @@ async def create_artwork(artwork: ArtworkCreate):
     result = await db.artworks.insert_one(artwork_dict)
     
     created_artwork = await db.artworks.find_one({"_id": result.inserted_id})
-    created_artwork["id"] = str(created_artwork["_id"])
-    return Artwork(**created_artwork)
+    return convert_objectid(created_artwork)
 
-@router.get("/{artwork_id}", response_model=Artwork)
+@router.get("/{artwork_id}")
 async def get_artwork(artwork_id: str):
     """Get a single artwork by ID"""
     if not ObjectId.is_valid(artwork_id):
@@ -71,10 +71,9 @@ async def get_artwork(artwork_id: str):
     if not artwork:
         raise HTTPException(status_code=404, detail="Artwork not found")
     
-    artwork["id"] = str(artwork["_id"])
-    return Artwork(**artwork)
+    return convert_objectid(artwork)
 
-@router.put("/{artwork_id}", response_model=Artwork)
+@router.put("/{artwork_id}")
 async def update_artwork(artwork_id: str, artwork_update: ArtworkUpdate):
     """Update an artwork"""
     if not ObjectId.is_valid(artwork_id):
@@ -95,8 +94,7 @@ async def update_artwork(artwork_id: str, artwork_update: ArtworkUpdate):
         raise HTTPException(status_code=404, detail="Artwork not found")
     
     updated_artwork = await db.artworks.find_one({"_id": ObjectId(artwork_id)})
-    updated_artwork["id"] = str(updated_artwork["_id"])
-    return Artwork(**updated_artwork)
+    return convert_objectid(updated_artwork)
 
 @router.delete("/{artwork_id}")
 async def delete_artwork(artwork_id: str):

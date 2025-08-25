@@ -4,14 +4,8 @@ from bson import ObjectId
 from datetime import datetime
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-from dotenv import load_dotenv
-from pathlib import Path
 
 from models.collection import Collection, CollectionCreate, CollectionUpdate
-
-# Load environment variables
-ROOT_DIR = Path(__file__).parent.parent
-load_dotenv(ROOT_DIR / '.env')
 
 router = APIRouter(prefix="/collections", tags=["collections"])
 
@@ -20,7 +14,14 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-@router.get("/", response_model=List[Collection])
+def convert_objectid(doc):
+    """Convert MongoDB ObjectId to string"""
+    if doc and "_id" in doc:
+        doc["id"] = str(doc["_id"])
+        del doc["_id"]
+    return doc
+
+@router.get("/")
 async def get_collections(
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
@@ -35,14 +36,15 @@ async def get_collections(
     cursor = db.collections.find(filter_dict).skip(skip).limit(limit).sort("created_at", -1)
     collections = await cursor.to_list(length=limit)
     
-    # Calculate artwork count for each collection and convert ObjectId to string
+    # Convert ObjectId to string and calculate artwork count
     for collection in collections:
-        collection["artwork_count"] = len(collection.get("artwork_ids", []))
         collection["id"] = str(collection["_id"])
+        del collection["_id"]
+        collection["artwork_count"] = len(collection.get("artwork_ids", []))
     
-    return [Collection(**collection) for collection in collections]
+    return collections
 
-@router.post("/", response_model=Collection)
+@router.post("/")
 async def create_collection(collection: CollectionCreate):
     """Create a new collection"""
     collection_dict = collection.dict()
@@ -53,10 +55,9 @@ async def create_collection(collection: CollectionCreate):
     result = await db.collections.insert_one(collection_dict)
     
     created_collection = await db.collections.find_one({"_id": result.inserted_id})
-    created_collection["id"] = str(created_collection["_id"])
-    return Collection(**created_collection)
+    return convert_objectid(created_collection)
 
-@router.get("/{collection_id}", response_model=Collection)
+@router.get("/{collection_id}")
 async def get_collection(collection_id: str):
     """Get a single collection by ID"""
     if not ObjectId.is_valid(collection_id):
@@ -68,9 +69,8 @@ async def get_collection(collection_id: str):
     
     # Calculate artwork count
     collection["artwork_count"] = len(collection.get("artwork_ids", []))
-    collection["id"] = str(collection["_id"])
     
-    return Collection(**collection)
+    return convert_objectid(collection)
 
 @router.get("/{collection_id}/artworks")
 async def get_collection_artworks(collection_id: str):
@@ -90,9 +90,14 @@ async def get_collection_artworks(collection_id: str):
     cursor = db.artworks.find({"_id": {"$in": artwork_ids}})
     artworks = await cursor.to_list(length=None)
     
+    # Convert ObjectIds to strings
+    for artwork in artworks:
+        artwork["id"] = str(artwork["_id"])
+        del artwork["_id"]
+    
     return {"artworks": artworks}
 
-@router.put("/{collection_id}", response_model=Collection)
+@router.put("/{collection_id}")
 async def update_collection(collection_id: str, collection_update: CollectionUpdate):
     """Update a collection"""
     if not ObjectId.is_valid(collection_id):
@@ -118,9 +123,8 @@ async def update_collection(collection_id: str, collection_update: CollectionUpd
     
     updated_collection = await db.collections.find_one({"_id": ObjectId(collection_id)})
     updated_collection["artwork_count"] = len(updated_collection.get("artwork_ids", []))
-    updated_collection["id"] = str(updated_collection["_id"])
     
-    return Collection(**updated_collection)
+    return convert_objectid(updated_collection)
 
 @router.delete("/{collection_id}")
 async def delete_collection(collection_id: str):

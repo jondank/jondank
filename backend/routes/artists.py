@@ -4,14 +4,8 @@ from bson import ObjectId
 from datetime import datetime
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-from dotenv import load_dotenv
-from pathlib import Path
 
 from models.artist import Artist, ArtistCreate, ArtistUpdate
-
-# Load environment variables
-ROOT_DIR = Path(__file__).parent.parent
-load_dotenv(ROOT_DIR / '.env')
 
 router = APIRouter(prefix="/artists", tags=["artists"])
 
@@ -20,7 +14,14 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-@router.get("/", response_model=List[Artist])
+def convert_objectid(doc):
+    """Convert MongoDB ObjectId to string"""
+    if doc and "_id" in doc:
+        doc["id"] = str(doc["_id"])
+        del doc["_id"]
+    return doc
+
+@router.get("/")
 async def get_artists(
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
@@ -35,16 +36,17 @@ async def get_artists(
     cursor = db.artists.find(filter_dict).skip(skip).limit(limit).sort("created_at", -1)
     artists = await cursor.to_list(length=limit)
     
-    # Calculate artwork count for each artist and convert ObjectId to string
+    # Convert ObjectId to string and calculate artwork count
     for artist in artists:
         artist_id = str(artist["_id"])
+        artist["id"] = artist_id
+        del artist["_id"]
         artwork_count = await db.artworks.count_documents({"artist_id": artist_id})
         artist["artwork_count"] = artwork_count
-        artist["id"] = artist_id
     
-    return [Artist(**artist) for artist in artists]
+    return artists
 
-@router.post("/", response_model=Artist)
+@router.post("/")
 async def create_artist(artist: ArtistCreate):
     """Create a new artist"""
     artist_dict = artist.dict()
@@ -55,10 +57,9 @@ async def create_artist(artist: ArtistCreate):
     result = await db.artists.insert_one(artist_dict)
     
     created_artist = await db.artists.find_one({"_id": result.inserted_id})
-    created_artist["id"] = str(created_artist["_id"])
-    return Artist(**created_artist)
+    return convert_objectid(created_artist)
 
-@router.get("/{artist_id}", response_model=Artist)
+@router.get("/{artist_id}")
 async def get_artist(artist_id: str):
     """Get a single artist by ID"""
     if not ObjectId.is_valid(artist_id):
@@ -71,9 +72,8 @@ async def get_artist(artist_id: str):
     # Calculate artwork count
     artwork_count = await db.artworks.count_documents({"artist_id": artist_id})
     artist["artwork_count"] = artwork_count
-    artist["id"] = str(artist["_id"])
     
-    return Artist(**artist)
+    return convert_objectid(artist)
 
 @router.get("/{artist_id}/artworks")
 async def get_artist_artworks(artist_id: str):
@@ -89,9 +89,14 @@ async def get_artist_artworks(artist_id: str):
     cursor = db.artworks.find({"artist_id": artist_id})
     artworks = await cursor.to_list(length=None)
     
+    # Convert ObjectIds to strings
+    for artwork in artworks:
+        artwork["id"] = str(artwork["_id"])
+        del artwork["_id"]
+    
     return {"artworks": artworks}
 
-@router.put("/{artist_id}", response_model=Artist)
+@router.put("/{artist_id}")
 async def update_artist(artist_id: str, artist_update: ArtistUpdate):
     """Update an artist"""
     if not ObjectId.is_valid(artist_id):
@@ -116,9 +121,8 @@ async def update_artist(artist_id: str, artist_update: ArtistUpdate):
     # Calculate artwork count
     artwork_count = await db.artworks.count_documents({"artist_id": artist_id})
     updated_artist["artwork_count"] = artwork_count
-    updated_artist["id"] = str(updated_artist["_id"])
     
-    return Artist(**updated_artist)
+    return convert_objectid(updated_artist)
 
 @router.delete("/{artist_id}")
 async def delete_artist(artist_id: str):
