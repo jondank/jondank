@@ -1,7 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Instagram, Twitter, Facebook, Mail, MapPin, Phone } from 'lucide-react';
+import api from '../services/api';
 
 const Footer = () => {
+  const [email, setEmail] = useState('');
+  const [newsletterLoading, setNewsletterLoading] = useState(false);
+  const [newsletterMessage, setNewsletterMessage] = useState('');
+
+  const handleNewsletterSubmit = async (e) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setNewsletterLoading(true);
+    setNewsletterMessage('');
+
+    try {
+      await api.newsletter.subscribe({ email });
+      setNewsletterMessage('Successfully subscribed to newsletter!');
+      setEmail('');
+    } catch (error) {
+      setNewsletterMessage(error.response?.data?.detail || 'Subscription failed. Please try again.');
+    } finally {
+      setNewsletterLoading(false);
+    }
+  };
   return (
     <footer className="bg-black text-white py-16">
       <div className="container mx-auto px-4">
