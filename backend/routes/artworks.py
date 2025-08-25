@@ -41,6 +41,10 @@ async def get_artworks(
     cursor = db.artworks.find(filter_dict).skip(skip).limit(limit).sort("created_at", -1)
     artworks = await cursor.to_list(length=limit)
     
+    # Convert ObjectId to string for each artwork
+    for artwork in artworks:
+        artwork["id"] = str(artwork["_id"])
+    
     return [Artwork(**artwork) for artwork in artworks]
 
 @router.post("/", response_model=Artwork)
