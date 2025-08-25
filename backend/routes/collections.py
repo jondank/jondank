@@ -53,6 +53,7 @@ async def create_collection(collection: CollectionCreate):
     result = await db.collections.insert_one(collection_dict)
     
     created_collection = await db.collections.find_one({"_id": result.inserted_id})
+    created_collection["id"] = str(created_collection["_id"])
     return Collection(**created_collection)
 
 @router.get("/{collection_id}", response_model=Collection)
