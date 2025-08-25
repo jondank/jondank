@@ -53,6 +53,7 @@ async def create_event(event: EventCreate):
     result = await db.events.insert_one(event_dict)
     
     created_event = await db.events.find_one({"_id": result.inserted_id})
+    created_event["id"] = str(created_event["_id"])
     return Event(**created_event)
 
 @router.get("/{event_id}", response_model=Event)
