@@ -201,7 +201,7 @@ frontend:
     file: "/app/frontend/src/components/Footer.jsx"
     stuck_count: 1
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: "NA"
         - agent: "testing"
