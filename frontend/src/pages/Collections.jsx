@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCollections } from '../hooks/useAPI';
-import { LoadingSection, ErrorSection } from '../components/LoadingSpinner';
+import { LoadingSection } from '../components/LoadingSpinner';
+import { ErrorSection } from '../components/ErrorMessage';
 import { ArrowRight, Image } from 'lucide-react';
 
 const Collections = () => {
