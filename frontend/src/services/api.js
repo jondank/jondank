@@ -3,6 +3,12 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Debug logging
+console.log('Environment Variables Debug:');
+console.log('REACT_APP_BACKEND_URL:', process.env.REACT_APP_BACKEND_URL);
+console.log('Full API URL:', API);
+console.log('All process.env:', Object.keys(process.env).filter(key => key.startsWith('REACT_APP')));
+
 // Create axios instance with default config
 const apiClient = axios.create({
   baseURL: API,
