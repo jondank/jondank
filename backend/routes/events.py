@@ -66,6 +66,7 @@ async def get_event(event_id: str):
     if not event:
         raise HTTPException(status_code=404, detail="Event not found")
     
+    event["id"] = str(event["_id"])
     return Event(**event)
 
 @router.put("/{event_id}", response_model=Event)
