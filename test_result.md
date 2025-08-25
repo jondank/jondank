@@ -139,9 +139,9 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/Artworks.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "testing"
@@ -149,6 +149,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ FAILED: Page loads but shows Network Error. API data not loading. Category filter and view toggle buttons not functional due to API connectivity issues."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ STILL FAILING: Mixed Content Security Error - Frontend making HTTP requests to HTTPS page. Browser blocks insecure requests. Frontend needs environment variable fix and rebuild."
 
   - task: "Events Page with Status Filtering"
     implemented: true
