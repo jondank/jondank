@@ -52,6 +52,7 @@ api_router.include_router(collections.router)
 api_router.include_router(artists.router)
 api_router.include_router(newsletter.router)
 api_router.include_router(admin.router)
+api_router.include_router(upload.router)
 
 # Include the main router in the app
 app.include_router(api_router)
