@@ -247,17 +247,24 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Homepage Hero Section and Navigation"
-    - "Navigation Links (ALL ARTWORKS, COLLECTIONS, EVENTS, ABOUT)"
     - "Artworks Page with Filtering and View Toggle"
     - "Events Page with Status Filtering"
     - "Collections Page Display"
+    - "Newsletter Subscription in Footer"
     - "Admin Login with Credentials"
     - "Admin Dashboard with Statistics"
-  stuck_tasks: []
+  stuck_tasks:
+    - "Artworks Page with Filtering and View Toggle"
+    - "Events Page with Status Filtering"
+    - "Collections Page Display"
+    - "Newsletter Subscription in Footer"
+    - "Admin Login with Credentials"
+    - "Admin Dashboard with Statistics"
   test_all: true
   test_priority: "high_first"
 
 agent_communication:
     - agent: "testing"
     - message: "Starting comprehensive testing of SUPERMARKET website frontend functionality. Will test all pages, navigation, filtering, and admin functionality with real API data."
+    - agent: "testing"
+    - message: "TESTING COMPLETED: Frontend UI and navigation work well. Critical issue found: API connectivity problems preventing data loading on artworks, collections, events pages and blocking admin/newsletter functionality. Backend health check passes but frontend cannot fetch data. Need to investigate API endpoint configuration and CORS issues."
