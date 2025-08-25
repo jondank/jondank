@@ -57,6 +57,7 @@ async def create_artwork(artwork: ArtworkCreate):
     result = await db.artworks.insert_one(artwork_dict)
     
     created_artwork = await db.artworks.find_one({"_id": result.inserted_id})
+    created_artwork["id"] = str(created_artwork["_id"])
     return Artwork(**created_artwork)
 
 @router.get("/{artwork_id}", response_model=Artwork)
