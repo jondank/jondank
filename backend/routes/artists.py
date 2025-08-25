@@ -71,6 +71,7 @@ async def get_artist(artist_id: str):
     # Calculate artwork count
     artwork_count = await db.artworks.count_documents({"artist_id": artist_id})
     artist["artwork_count"] = artwork_count
+    artist["id"] = str(artist["_id"])
     
     return Artist(**artist)
 
