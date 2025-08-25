@@ -49,19 +49,10 @@ const HeroSection = () => {
         />
       </div>
 
-      {/* SUPERARKET Logo Overlay */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
-        <img 
-          src="https://customer-assets.emergentagent.com/job_acac8749-a44e-496b-b7c4-f7b0f3bff155/artifacts/psissidu_SUA_Logo_KOMP_Claim_White.png" 
-          alt="SUPERARKET" 
-          className="w-96 md:w-[500px] lg:w-[600px] h-auto opacity-95"
-        />
-      </div>
-
       {/* Content */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="text-center text-white px-4 max-w-4xl z-20">
-          <div className="mb-8 mt-32">
+          <div className="mb-8">
             <p className="text-sm md:text-base uppercase tracking-[0.2em] mb-4 opacity-90">
               {slides[currentSlide].title}
             </p>
