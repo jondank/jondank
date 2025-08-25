@@ -228,7 +228,7 @@ frontend:
     file: "/app/frontend/src/pages/AdminLogin.jsx"
     stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "testing"
@@ -236,6 +236,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ FAILED: Admin login page loads correctly with form and demo credentials displayed. However, login functionality not working due to API connectivity issues. Cannot authenticate with provided credentials."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ STILL FAILING: Admin login form displays correctly with demo credentials (admin/superarket2025). UI is functional but authentication fails due to Mixed Content Security error blocking API calls."
 
   - task: "Admin Dashboard with Statistics"
     implemented: true
