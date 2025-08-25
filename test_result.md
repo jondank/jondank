@@ -175,9 +175,9 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/Collections.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "testing"
@@ -185,6 +185,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ FAILED: Page loads but shows Network Error. Collections data not loading from API. Backend API health check passes but frontend cannot fetch data."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ STILL FAILING: Mixed Content Security Error blocks API requests. Frontend environment configuration issue."
 
   - task: "About Page Sections"
     implemented: true
