@@ -118,6 +118,7 @@ async def update_collection(collection_id: str, collection_update: CollectionUpd
     
     updated_collection = await db.collections.find_one({"_id": ObjectId(collection_id)})
     updated_collection["artwork_count"] = len(updated_collection.get("artwork_ids", []))
+    updated_collection["id"] = str(updated_collection["_id"])
     
     return Collection(**updated_collection)
 
