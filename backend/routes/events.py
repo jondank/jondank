@@ -4,15 +4,19 @@ from bson import ObjectId
 from datetime import datetime
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
 
 from models.event import Event, EventCreate, EventUpdate, EventRegister
+
+# Load environment variables
+load_dotenv()
 
 router = APIRouter(prefix="/events", tags=["events"])
 
 # Database connection
-mongo_url = os.environ['MONGO_URL']
+mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
 client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+db = client[os.environ.get('DB_NAME', 'test_database')]
 
 def convert_objectid(doc):
     """Convert MongoDB ObjectId to string"""
