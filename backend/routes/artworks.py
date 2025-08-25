@@ -70,6 +70,7 @@ async def get_artwork(artwork_id: str):
     if not artwork:
         raise HTTPException(status_code=404, detail="Artwork not found")
     
+    artwork["id"] = str(artwork["_id"])
     return Artwork(**artwork)
 
 @router.put("/{artwork_id}", response_model=Artwork)
