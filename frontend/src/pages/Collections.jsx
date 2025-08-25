@@ -51,7 +51,7 @@ const Collections = () => {
           <h2 className="text-2xl font-light mb-8 uppercase tracking-wide">Featured Collections</h2>
           
           <div className="grid lg:grid-cols-2 gap-8">
-            {mockCollections.filter(collection => collection.featured).map((collection) => (
+            {collections.filter(collection => collection.featured).map((collection) => (
               <div key={collection.id} className="group cursor-pointer">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg mb-6">
                   <img 
