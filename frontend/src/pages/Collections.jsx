@@ -89,7 +89,7 @@ const Collections = () => {
           <h2 className="text-2xl font-light mb-8 uppercase tracking-wide">All Collections</h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {mockCollections.map((collection) => (
+            {collections.map((collection) => (
               <div key={collection.id} className="group cursor-pointer">
                 <div className="bg-gray-900 rounded-lg overflow-hidden hover:bg-gray-800 transition-colors duration-300">
                   <div className="relative aspect-[4/3] overflow-hidden">
