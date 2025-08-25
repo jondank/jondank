@@ -90,6 +90,7 @@ async def update_event(event_id: str, event_update: EventUpdate):
         raise HTTPException(status_code=404, detail="Event not found")
     
     updated_event = await db.events.find_one({"_id": ObjectId(event_id)})
+    updated_event["id"] = str(updated_event["_id"])
     return Event(**updated_event)
 
 @router.delete("/{event_id}")
