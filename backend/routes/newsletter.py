@@ -59,6 +59,10 @@ async def get_subscribers(
     cursor = db.newsletter.find(filter_dict).skip(skip).limit(limit).sort("subscribed_at", -1)
     subscribers = await cursor.to_list(length=limit)
     
+    # Convert ObjectId to string for each subscriber
+    for subscriber in subscribers:
+        subscriber["id"] = str(subscriber["_id"])
+    
     return [Newsletter(**subscriber) for subscriber in subscribers]
 
 @router.post("/unsubscribe/{email}")
