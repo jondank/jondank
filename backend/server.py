@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 
 # Import route modules
-from routes import artworks, events, collections, artists, newsletter, admin
+from routes import artworks, events, collections, artists, newsletter, admin, upload
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
