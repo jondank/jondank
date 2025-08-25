@@ -68,13 +68,13 @@ const Events = () => {
           </div>
 
           <p className="text-gray-400">
-            {filteredEvents.length} {filteredEvents.length === 1 ? 'event' : 'events'} found
+            {events.length} {events.length === 1 ? 'event' : 'events'} found
           </p>
         </div>
 
         {/* Events Grid */}
         <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-8 mb-16">
-          {filteredEvents.map((event) => (
+          {events.map((event) => (
             <div key={event.id} className="group cursor-pointer">
               <div className="bg-gray-900 rounded-lg overflow-hidden hover:bg-gray-800 transition-colors duration-300 h-full flex flex-col">
                 {/* Event Image */}
