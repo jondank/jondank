@@ -35,11 +35,12 @@ async def get_artists(
     cursor = db.artists.find(filter_dict).skip(skip).limit(limit).sort("created_at", -1)
     artists = await cursor.to_list(length=limit)
     
-    # Calculate artwork count for each artist
+    # Calculate artwork count for each artist and convert ObjectId to string
     for artist in artists:
         artist_id = str(artist["_id"])
         artwork_count = await db.artworks.count_documents({"artist_id": artist_id})
         artist["artwork_count"] = artwork_count
+        artist["id"] = artist_id
     
     return [Artist(**artist) for artist in artists]
 
