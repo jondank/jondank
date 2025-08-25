@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useEvents } from '../hooks/useAPI';
-import { LoadingSection, ErrorSection } from '../components/LoadingSpinner';
+import { LoadingSection } from '../components/LoadingSpinner';
+import { ErrorSection } from '../components/ErrorMessage';
 import { Calendar, MapPin, Users, ArrowRight, Clock, Filter } from 'lucide-react';
 
 const Events = () => {
