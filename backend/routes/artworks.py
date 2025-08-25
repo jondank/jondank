@@ -94,6 +94,7 @@ async def update_artwork(artwork_id: str, artwork_update: ArtworkUpdate):
         raise HTTPException(status_code=404, detail="Artwork not found")
     
     updated_artwork = await db.artworks.find_one({"_id": ObjectId(artwork_id)})
+    updated_artwork["id"] = str(updated_artwork["_id"])
     return Artwork(**updated_artwork)
 
 @router.delete("/{artwork_id}")
