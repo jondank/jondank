@@ -1,28 +1,33 @@
 import axios from 'axios';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+// Force HTTPS protocol for all requests
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL?.replace(/^http:/, 'https:') || 'https://creative-hub-112.preview.emergentagent.com';
 const API = `${BACKEND_URL}/api`;
 
 // Debug logging
 console.log('Environment Variables Debug:');
-console.log('REACT_APP_BACKEND_URL:', process.env.REACT_APP_BACKEND_URL);
-console.log('Full API URL:', API);
-console.log('All process.env:', Object.keys(process.env).filter(key => key.startsWith('REACT_APP')));
-
-// Force HTTPS protocol if not already present
-const secureAPI = API.replace(/^http:/, 'https:');
-console.log('Secure API URL:', secureAPI);
+console.log('Original REACT_APP_BACKEND_URL:', process.env.REACT_APP_BACKEND_URL);
+console.log('Forced HTTPS BACKEND_URL:', BACKEND_URL);
+console.log('Final API URL:', API);
 
 // Create axios instance with default config
 const apiClient = axios.create({
-  baseURL: secureAPI,
+  baseURL: API,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Add auth token to requests if available
+// Add request interceptor to ensure HTTPS
 apiClient.interceptors.request.use((config) => {
+  // Force HTTPS for all requests
+  if (config.url && config.url.startsWith('http:')) {
+    config.url = config.url.replace('http:', 'https:');
+  }
+  if (config.baseURL && config.baseURL.startsWith('http:')) {
+    config.baseURL = config.baseURL.replace('http:', 'https:');
+  }
+  
   const token = localStorage.getItem('admin_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
