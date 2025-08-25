@@ -160,7 +160,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/Events.jsx"
-    stuck_count: 2
+    stuck_count: 3
     priority: "high"
     needs_retesting: false
     status_history:
@@ -173,6 +173,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ STILL FAILING: Mixed Content Security Error prevents API data loading. Same root cause as artworks page."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL ISSUE PERSISTS: Same Mixed Content Security error as artworks page. Events page UI loads but no data due to blocked HTTP requests on HTTPS page."
 
   - task: "Collections Page Display"
     implemented: true
