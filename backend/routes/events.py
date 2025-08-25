@@ -35,6 +35,10 @@ async def get_events(
     cursor = db.events.find(filter_dict).skip(skip).limit(limit).sort("date", 1)
     events = await cursor.to_list(length=limit)
     
+    # Convert ObjectId to string for each event
+    for event in events:
+        event["id"] = str(event["_id"])
+    
     return [Event(**event) for event in events]
 
 @router.post("/", response_model=Event)
