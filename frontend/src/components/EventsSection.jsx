@@ -4,7 +4,8 @@ import { LoadingSection, ErrorSection } from './LoadingSpinner';
 import { Calendar, MapPin, Users, ArrowRight, Clock } from 'lucide-react';
 
 const EventsSection = () => {
-  const upcomingEvents = mockEvents.slice(0, 3);
+  const { data: events, loading, error } = useEvents();
+  const upcomingEvents = events ? events.slice(0, 3) : [];
 
   return (
     <section className="py-20 bg-black text-white">
