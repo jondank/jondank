@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { mockArtworks } from '../data/mock';
+import { useArtworks } from '../hooks/useAPI';
+import { LoadingGrid, ErrorSection } from '../components/LoadingSpinner';
 import { Heart, Eye, ArrowRight, Filter, Grid, List } from 'lucide-react';
 
 const Artworks = () => {
