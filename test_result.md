@@ -157,9 +157,9 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/Events.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "testing"
@@ -167,6 +167,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ FAILED: Page loads but shows Network Error. API data not loading. Event status filtering not functional due to API connectivity issues."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ STILL FAILING: Mixed Content Security Error prevents API data loading. Same root cause as artworks page."
 
   - task: "Collections Page Display"
     implemented: true
