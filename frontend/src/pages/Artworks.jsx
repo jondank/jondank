@@ -94,7 +94,7 @@ const Artworks = () => {
 
         {/* Results Count */}
         <p className="text-gray-400 mb-8">
-          Showing {filteredArtworks.length} {filteredArtworks.length === 1 ? 'artwork' : 'artworks'}
+          Showing {artworks.length} {artworks.length === 1 ? 'artwork' : 'artworks'}
         </p>
 
         {/* Artworks Grid/List */}
@@ -102,7 +102,7 @@ const Artworks = () => {
           ? 'grid md:grid-cols-2 lg:grid-cols-4 gap-8' 
           : 'space-y-8'
         }>
-          {filteredArtworks.map((artwork) => (
+          {artworks.map((artwork) => (
             <div key={artwork.id} className={`group cursor-pointer ${
               viewMode === 'list' ? 'flex bg-gray-900 rounded-lg overflow-hidden' : ''
             }`}>
