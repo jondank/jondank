@@ -8,9 +8,34 @@ const Events = () => {
 
   const statusOptions = ['all', 'upcoming', 'filling-fast'];
   
-  const filteredEvents = filterStatus === 'all' 
-    ? mockEvents 
-    : mockEvents.filter(event => event.status === filterStatus);
+  const params = filterStatus === 'all' ? {} : { status: filterStatus };
+  const { data: events = [], loading, error, refetch } = useEvents(params);
+
+  if (loading) {
+    return (
+      <div className="pt-16 bg-black min-h-screen text-white">
+        <div className="bg-gray-900 py-16">
+          <div className="container mx-auto px-4 text-center">
+            <h1 className="text-4xl md:text-6xl font-light mb-6">EVENTS</h1>
+            <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+              Immerse yourself in our curated art experiences, connect with artists, and engage with the creative community
+            </p>
+          </div>
+        </div>
+        <LoadingSection />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="pt-16 bg-black min-h-screen text-white">
+        <div className="container mx-auto px-4 py-12">
+          <ErrorSection error={error} onRetry={refetch} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pt-16 bg-black min-h-screen text-white">
