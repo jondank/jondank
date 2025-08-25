@@ -1,5 +1,6 @@
 import React from 'react';
-import { mockCollections } from '../data/mock';
+import { useCollections } from '../hooks/useAPI';
+import { LoadingSection, ErrorSection } from '../components/LoadingSpinner';
 import { ArrowRight, Image } from 'lucide-react';
 
 const Collections = () => {
