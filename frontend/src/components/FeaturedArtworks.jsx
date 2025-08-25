@@ -1,6 +1,7 @@
 import React from 'react';
 import { useArtworks } from '../hooks/useAPI';
-import { LoadingGrid, ErrorSection } from './LoadingSpinner';
+import { LoadingGrid } from './LoadingSpinner';
+import { ErrorSection } from './ErrorMessage';
 import { Heart, Eye, ArrowRight } from 'lucide-react';
 
 const FeaturedArtworks = () => {
