@@ -9,9 +9,13 @@ console.log('REACT_APP_BACKEND_URL:', process.env.REACT_APP_BACKEND_URL);
 console.log('Full API URL:', API);
 console.log('All process.env:', Object.keys(process.env).filter(key => key.startsWith('REACT_APP')));
 
+// Force HTTPS protocol if not already present
+const secureAPI = API.replace(/^http:/, 'https:');
+console.log('Secure API URL:', secureAPI);
+
 // Create axios instance with default config
 const apiClient = axios.create({
-  baseURL: API,
+  baseURL: secureAPI,
   headers: {
     'Content-Type': 'application/json',
   },
