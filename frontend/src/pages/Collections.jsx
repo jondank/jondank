@@ -4,6 +4,33 @@ import { LoadingSection, ErrorSection } from '../components/LoadingSpinner';
 import { ArrowRight, Image } from 'lucide-react';
 
 const Collections = () => {
+  const { data: collections = [], loading, error, refetch } = useCollections();
+
+  if (loading) {
+    return (
+      <div className="pt-16 bg-black min-h-screen text-white">
+        <div className="bg-gray-900 py-16">
+          <div className="container mx-auto px-4 text-center">
+            <h1 className="text-4xl md:text-6xl font-light mb-6">COLLECTIONS</h1>
+            <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+              Curated series that showcase thematic explorations and artistic dialogues between emerging talents
+            </p>
+          </div>
+        </div>
+        <LoadingSection />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="pt-16 bg-black min-h-screen text-white">
+        <div className="container mx-auto px-4 py-12">
+          <ErrorSection error={error} onRetry={refetch} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="pt-16 bg-black min-h-screen text-white">
       {/* Header */}
