@@ -181,7 +181,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/Collections.jsx"
-    stuck_count: 2
+    stuck_count: 3
     priority: "high"
     needs_retesting: false
     status_history:
@@ -194,6 +194,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ STILL FAILING: Mixed Content Security Error blocks API requests. Frontend environment configuration issue."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ CRITICAL ISSUE PERSISTS: Same Mixed Content Security error affecting all API-dependent pages. Collections page UI loads but shows Network Error due to blocked HTTP requests."
 
   - task: "About Page Sections"
     implemented: true
