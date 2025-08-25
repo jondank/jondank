@@ -116,6 +116,7 @@ async def update_artist(artist_id: str, artist_update: ArtistUpdate):
     # Calculate artwork count
     artwork_count = await db.artworks.count_documents({"artist_id": artist_id})
     updated_artist["artwork_count"] = artwork_count
+    updated_artist["id"] = str(updated_artist["_id"])
     
     return Artist(**updated_artist)
 
