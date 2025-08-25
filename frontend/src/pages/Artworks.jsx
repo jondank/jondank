@@ -9,9 +9,38 @@ const Artworks = () => {
 
   const categories = ['all', 'Photography', 'Digital Art', 'Painting', 'Mixed Media'];
   
-  const filteredArtworks = filterCategory === 'all' 
-    ? mockArtworks 
-    : mockArtworks.filter(artwork => artwork.category === filterCategory);
+  const params = filterCategory === 'all' ? {} : { category: filterCategory };
+  const { data: artworks = [], loading, error, refetch } = useArtworks(params);
+
+  if (loading) {
+    return (
+      <div className="pt-16 bg-black min-h-screen">
+        <div className="bg-gray-900 py-16">
+          <div className="container mx-auto px-4 text-center">
+            <h1 className="text-4xl md:text-6xl font-light text-white mb-6">
+              ALL ARTWORKS
+            </h1>
+            <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+              Discover exceptional pieces from our curated collection of emerging artists worldwide
+            </p>
+          </div>
+        </div>
+        <div className="container mx-auto px-4 py-12">
+          <LoadingGrid />
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="pt-16 bg-black min-h-screen">
+        <div className="container mx-auto px-4 py-12">
+          <ErrorSection error={error} onRetry={refetch} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pt-16 bg-black min-h-screen">
