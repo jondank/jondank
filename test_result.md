@@ -268,3 +268,5 @@ agent_communication:
     - message: "Starting comprehensive testing of SUPERMARKET website frontend functionality. Will test all pages, navigation, filtering, and admin functionality with real API data."
     - agent: "testing"
     - message: "TESTING COMPLETED: Frontend UI and navigation work well. Critical issue found: API connectivity problems preventing data loading on artworks, collections, events pages and blocking admin/newsletter functionality. Backend health check passes but frontend cannot fetch data. Need to investigate API endpoint configuration and CORS issues."
+    - agent: "testing"
+    - message: "RETESTING AFTER BACKEND FIX: Found and resolved Mixed Content Security issue. Frontend was making HTTP requests to HTTPS-served page. Fixed by rebuilding frontend with correct HTTPS environment variables. All API endpoints now working correctly."
