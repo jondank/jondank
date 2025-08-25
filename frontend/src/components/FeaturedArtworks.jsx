@@ -1,9 +1,38 @@
 import React from 'react';
-import { mockArtworks } from '../data/mock';
+import { useArtworks } from '../hooks/useAPI';
+import { LoadingGrid, ErrorSection } from './LoadingSpinner';
 import { Heart, Eye, ArrowRight } from 'lucide-react';
 
 const FeaturedArtworks = () => {
-  const featuredWorks = mockArtworks.slice(0, 8);
+  const { data: artworks, loading, error, refetch } = useArtworks({ featured: true, limit: 8 });
+
+  if (loading) {
+    return (
+      <section className="py-20 bg-gray-50 text-black">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-6xl font-light mb-6">
+              FEATURED ARTWORKS
+            </h2>
+            <p className="text-lg text-gray-700 max-w-3xl mx-auto">
+              Discover exceptional pieces from our curated collection of emerging artists
+            </p>
+          </div>
+          <LoadingGrid count={8} />
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-20 bg-gray-50 text-black">
+        <div className="container mx-auto px-4">
+          <ErrorSection error={error} onRetry={refetch} />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-20 bg-gray-50 text-black">
@@ -20,7 +49,7 @@ const FeaturedArtworks = () => {
 
         {/* Artwork Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {featuredWorks.map((artwork) => (
+          {artworks?.map((artwork) => (
             <div key={artwork.id} className="group cursor-pointer">
               <div className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                 {/* Image Container */}
@@ -47,6 +76,13 @@ const FeaturedArtworks = () => {
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded">
                     <span className="text-sm font-medium">From ${artwork.price}</span>
                   </div>
+
+                  {/* Stock Status */}
+                  {!artwork.in_stock && (
+                    <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded text-sm">
+                      Sold Out
+                    </div>
+                  )}
                 </div>
 
                 {/* Content */}
