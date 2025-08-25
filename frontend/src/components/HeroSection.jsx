@@ -7,21 +7,21 @@ const HeroSection = () => {
   const slides = [
     {
       id: 1,
-      image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&h=800&fit=crop&crop=center',
+      image: 'https://customer-assets.emergentagent.com/job_creative-hub-112/artifacts/xe41pxtm_%E4%BD%93%E5%86%85%EF%BC%8C%E7%BB%86%E8%8A%82%E5%9B%BE1.jpg',
       title: 'CURATED ART FROM EMERGING TALENT',
       subtitle: 'Art that speaks, at prices that make sense',
       cta: 'EXPLORE ARTWORKS'
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1549490349-8643362247b5?w=1200&h=800&fit=crop&crop=center',
+      image: 'https://customer-assets.emergentagent.com/job_creative-hub-112/artifacts/oobjgw8p_%E4%BD%93%E5%86%85%EF%BC%8C%E7%BB%86%E8%8A%82%E5%9B%BE2.jpg',
       title: 'EXPERIENTIAL ART & EVENTS', 
       subtitle: 'Where art meets experience, where creativity finds community',
       cta: 'VIEW EVENTS'
     },
     {
       id: 3,
-      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=1200&h=800&fit=crop&crop=center',
+      image: 'https://customer-assets.emergentagent.com/job_creative-hub-112/artifacts/qd9vyog4_%E4%BD%93%E5%86%85%EF%BC%8C%E7%BB%86%E8%8A%82%E5%9B%BE4.jpg',
       title: 'PREMIUM MERCH & COLLECTIBLES',
       subtitle: 'Exclusive pieces that bridge art and lifestyle',  
       cta: 'SHOP COLLECTION'
