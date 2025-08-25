@@ -279,3 +279,5 @@ agent_communication:
     - message: "TESTING COMPLETED: Frontend UI and navigation work well. Critical issue found: API connectivity problems preventing data loading on artworks, collections, events pages and blocking admin/newsletter functionality. Backend health check passes but frontend cannot fetch data. Need to investigate API endpoint configuration and CORS issues."
     - agent: "testing"
     - message: "RETESTING AFTER BACKEND FIX: Found and resolved Mixed Content Security issue. Frontend was making HTTP requests to HTTPS-served page. Fixed by rebuilding frontend with correct HTTPS environment variables. All API endpoints now working correctly."
+    - agent: "testing"
+    - message: "CRITICAL ISSUE PERSISTS: Mixed Content Security error still occurring. Frontend development server (yarn start) not picking up REACT_APP_BACKEND_URL=https://creative-hub-112.preview.emergentagent.com from .env file. Still making HTTP requests instead of HTTPS. Tried rebuilding, clearing cache, restarting services - issue persists. Development server environment variable loading problem."
