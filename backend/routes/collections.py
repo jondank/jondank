@@ -68,6 +68,7 @@ async def get_collection(collection_id: str):
     
     # Calculate artwork count
     collection["artwork_count"] = len(collection.get("artwork_ids", []))
+    collection["id"] = str(collection["_id"])
     
     return Collection(**collection)
 
