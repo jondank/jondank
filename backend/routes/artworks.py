@@ -2,17 +2,22 @@ from fastapi import APIRouter, HTTPException, Query, Depends
 from typing import Optional, List
 from bson import ObjectId
 from datetime import datetime
+import os
+from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
+from pathlib import Path
 
 from models.artwork import Artwork, ArtworkCreate, ArtworkUpdate
 
+# Load environment variables
+load_dotenv()
+
 router = APIRouter(prefix="/artworks", tags=["artworks"])
 
-# Database connection will be injected
-db = None
-
-def set_database(database):
-    global db
-    db = database
+# Database connection
+mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
+client = AsyncIOMotorClient(mongo_url)
+db = client[os.environ.get('DB_NAME', 'test_database')]
 
 def convert_objectid(doc):
     """Convert MongoDB ObjectId to string"""
