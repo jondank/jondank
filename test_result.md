@@ -210,7 +210,7 @@ frontend:
     file: "/app/frontend/src/components/Footer.jsx"
     stuck_count: 1
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "testing"
@@ -218,6 +218,9 @@ frontend:
         - working: false
         - agent: "testing"
         - comment: "❌ FAILED: Newsletter subscription form is present in footer but functionality not working due to API connectivity issues. Form submits but no clear success/error feedback."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ STILL FAILING: Newsletter form found and functional in UI, but API calls fail due to Mixed Content Security error. Cannot test actual subscription functionality."
 
   - task: "Admin Login with Credentials"
     implemented: true
