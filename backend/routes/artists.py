@@ -4,8 +4,14 @@ from bson import ObjectId
 from datetime import datetime
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
+from pathlib import Path
 
 from models.artist import Artist, ArtistCreate, ArtistUpdate
+
+# Load environment variables
+ROOT_DIR = Path(__file__).parent.parent
+load_dotenv(ROOT_DIR / '.env')
 
 router = APIRouter(prefix="/artists", tags=["artists"])
 
