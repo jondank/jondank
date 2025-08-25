@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDashboard, useNewsletterStats } from '../hooks/useAPI';
-import { LoadingSection, ErrorSection } from '../components/LoadingSpinner';
+import { LoadingSection } from '../components/LoadingSpinner';
+import { ErrorSection } from '../components/ErrorMessage';
 import { 
   Image, 
   Calendar, 
