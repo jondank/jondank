@@ -35,9 +35,10 @@ async def get_collections(
     cursor = db.collections.find(filter_dict).skip(skip).limit(limit).sort("created_at", -1)
     collections = await cursor.to_list(length=limit)
     
-    # Calculate artwork count for each collection
+    # Calculate artwork count for each collection and convert ObjectId to string
     for collection in collections:
         collection["artwork_count"] = len(collection.get("artwork_ids", []))
+        collection["id"] = str(collection["_id"])
     
     return [Collection(**collection) for collection in collections]
 
