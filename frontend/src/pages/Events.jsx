@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { mockEvents } from '../data/mock';
+import { useEvents } from '../hooks/useAPI';
+import { LoadingSection, ErrorSection } from '../components/LoadingSpinner';
 import { Calendar, MapPin, Users, ArrowRight, Clock, Filter } from 'lucide-react';
 
 const Events = () => {
