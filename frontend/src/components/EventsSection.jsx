@@ -7,6 +7,9 @@ const EventsSection = () => {
   const { data: events, loading, error } = useEvents();
   const upcomingEvents = events ? events.slice(0, 3) : [];
 
+  if (loading) return <LoadingSection />;
+  if (error) return <ErrorSection error={error} />;
+
   return (
     <section className="py-20 bg-black text-white">
       <div className="container mx-auto px-4">
