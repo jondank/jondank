@@ -1,6 +1,7 @@
 import React from 'react';
-import { mockEvents } from '../data/mock';
-import { Calendar, MapPin, Users, ArrowRight } from 'lucide-react';
+import { useEvents } from '../hooks/useAPI';
+import { LoadingSection, ErrorSection } from './LoadingSpinner';
+import { Calendar, MapPin, Users, ArrowRight, Clock } from 'lucide-react';
 
 const EventsSection = () => {
   const upcomingEvents = mockEvents.slice(0, 3);
