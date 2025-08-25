@@ -7,14 +7,14 @@ const HeroSection = () => {
   const slides = [
     {
       id: 1,
-      image: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&h=800&fit=crop',
+      image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&h=800&fit=crop',
       title: 'CURATED ART FROM EMERGING TALENT',
       subtitle: 'Art that speaks, at prices that make sense',
       cta: 'EXPLORE ARTWORKS'
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&h=800&fit=crop',
+      image: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&h=800&fit=crop',
       title: 'EXPERIENTIAL ART & EVENTS',
       subtitle: 'Where art meets experience, where creativity finds community',
       cta: 'VIEW EVENTS'
